@@ -91,7 +91,7 @@ const continueWatchingConfig: Record<ProfileType, ContinueWatchingItem[]> = {
     },
     {
       title: 'Final Surprise',
-      imgSrc: 'https://picsum.photos/id/1029/300/200',
+      imgSrc: 'https://images.unsplash.com/photo-1513151233558-d860c5398176',
       link: '/contact-me',
     },
   ],

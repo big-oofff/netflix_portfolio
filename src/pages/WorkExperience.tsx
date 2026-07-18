@@ -1,79 +1,90 @@
-import React, { useEffect, useState } from 'react';
-import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
+import React from 'react';
+import {
+  VerticalTimeline,
+  VerticalTimelineElement,
+} from 'react-vertical-timeline-component';
 import 'react-vertical-timeline-component/style.min.css';
-import { MdOutlineWork as WorkIcon } from 'react-icons/md';
-import { IoSchool as SchoolIcon } from 'react-icons/io5';
-import { FaStar as StarIcon } from 'react-icons/fa';
-import './WorkExperience.css';
-import { TimelineItem } from '../types';
-import { getTimeline } from '../queries/getTimeline';
 
+import { FaHeart, FaStar } from 'react-icons/fa';
+import { MdPlace } from 'react-icons/md';
+
+import './WorkExperience.css';
+
+import {
+  relationshipTimeline,
+  RelationshipTimelineItem,
+} from '../data/relationshipTimeline';
 
 const WorkExperience: React.FC = () => {
-
-  const [timeLineData, setTimeLineData] = useState<TimelineItem[] | null>(null);
-
-  useEffect(() => {
-    async function fetchTimelineItem() {
-      const data = await getTimeline();
-      setTimeLineData(data);
-    }
-    fetchTimelineItem();
-  }, []);
-
-
-  if (!timeLineData) return <div>Loading...</div>;
-  console.log("🚀 ~ timeLineData:", timeLineData)
+  const timeLineData: RelationshipTimelineItem[] = relationshipTimeline;
 
   return (
     <>
       <div className="timeline-container">
-        <h2 className="timeline-title">📅 Work Experience & Education Timeline</h2>
+        <h2 className="timeline-title">Our Timeline</h2>
+
+        <p className="timeline-subtitle">
+          Every story has chapters. These are some of my favorite ones with
+          you.
+        </p>
       </div>
+
       <VerticalTimeline>
-        {timeLineData.map((item, index) => (
-          <VerticalTimelineElement
-            key={index}
-            className={`vertical-timeline-element--${item.timelineType}`}
-            contentStyle={
-              item.timelineType === "work"
-                ? index === 0
-                  ? { background: 'rgb(33, 150, 243)', color: '#fff' }
-                  : { background: 'rgb(240, 240, 240)', color: '#fff' }
-                : { background: 'rgb(255, 224, 230)', color: '#fff' } // Lighter red for education
-            }
-            contentArrowStyle={
-              item.timelineType === "work"
-                ? { borderRight: index === 0 ? '7px solid rgb(33, 150, 243)' : '7px solid rgb(240, 240, 240)' }
-                : { borderRight: '7px solid rgb(255, 224, 230)' }
-            }
-            date={item.dateRange}
-            iconStyle={
-              item.timelineType === "work"
-                ? { background: 'rgb(33, 150, 243)', color: '#fff' }
-                : { background: 'rgb(255, 160, 200)', color: '#fff' } // Softer red for education icon
-            }
-            icon={item.timelineType === "work" ? <WorkIcon /> : <SchoolIcon />}
-          >
-            {item.timelineType === "work" ? (
-              <div style={{ color: 'black' }}>
-                <h3 className="vertical-timeline-element-title">{item.title}</h3>
-                <h4 className="vertical-timeline-element-subtitle">{item.name}</h4>
-                <p className="vertical-timeline-element-tech">🔧 {item.techStack}</p>
-                <p>{item.summaryPoints}</p>
+        {timeLineData.map((item, index) => {
+          const isFirstItem = index === 0;
+          const isLastItem = index === timeLineData.length - 1;
+
+          return (
+            <VerticalTimelineElement
+              key={item.id}
+              className="vertical-timeline-element--relationship"
+              contentStyle={{
+                background: isFirstItem
+                  ? 'rgb(181, 53, 87)'
+                  : 'rgb(246, 236, 239)',
+                color: isFirstItem ? '#ffffff' : '#111111',
+              }}
+              contentArrowStyle={{
+                borderRight: isFirstItem
+                  ? '7px solid rgb(181, 53, 87)'
+                  : '7px solid rgb(246, 236, 239)',
+              }}
+              date={item.date}
+              iconStyle={{
+                background: isLastItem
+                  ? 'rgb(16, 204, 82)'
+                  : 'rgb(214, 93, 126)',
+                color: '#ffffff',
+              }}
+              icon={isLastItem ? <FaStar /> : <FaHeart />}
+            >
+              <div>
+                <h3 className="vertical-timeline-element-title">
+                  {item.title}
+                </h3>
+
+                <h4 className="vertical-timeline-element-subtitle">
+                  <MdPlace
+                    style={{
+                      marginRight: '6px',
+                      verticalAlign: 'middle',
+                    }}
+                  />
+                  {item.location}
+                </h4>
+
+                <p>{item.description}</p>
               </div>
-            ) : (
-              <div style={{ color: 'black' }}>
-                <h3 className="vertical-timeline-element-title">{item.name}</h3>
-                <h4 className="vertical-timeline-element-subtitle">{item.title}</h4>
-                <p>{item.summaryPoints}</p>
-              </div>
-            )}
-          </VerticalTimelineElement>
-        ))}
+            </VerticalTimelineElement>
+          );
+        })}
+
         <VerticalTimelineElement
-          iconStyle={{ background: 'rgb(16, 204, 82)', color: '#fff' }}
-          icon={<StarIcon />}
+          iconStyle={{
+            background: 'rgb(16, 204, 82)',
+            color: '#ffffff',
+          }}
+          icon={<FaStar />}
         />
       </VerticalTimeline>
     </>

@@ -1,49 +1,104 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Blogs.css';
-import { FaMedium, FaDev } from 'react-icons/fa';
 
-const blogs = [
-  {
-    title: "Make Your Rails Console Look Better",
-    platform: "Medium",
-    icon: <FaMedium />,
-    link: "https://medium.com/@chintusamala96/make-your-rails-console-look-better-510988d40566",
-    description: "Learn tips to customize your Rails console for a better experience.",
-  },
-  {
-    title: "Docker Fundas - My Version",
-    platform: "Medium",
-    icon: <FaMedium />,
-    link: "https://medium.com/@chintusamala96/docker-fundas-my-version-7b9262bd90d4",
-    description: "An introductory guide to Docker fundamentals from my perspective.",
-  },
-  {
-    title: "Grape Gem in Ruby on Rails: Handling User Model and API Endpoint",
-    platform: "Dev.to",
-    icon: <FaDev />,
-    link: "https://dev.to/samalasumanth0262/grape-gem-in-ruby-on-rails-handling-user-model-and-api-endpoint-g6d",
-    description: "A guide to using the Grape gem for API development in Ruby on Rails.",
-  },
-];
+import {
+  birthdayLetters,
+  BirthdayLetter,
+} from '../data/birthdayLetters';
 
 const Blogs: React.FC = () => {
+  const letters: BirthdayLetter[] = birthdayLetters;
+  const [selectedLetter, setSelectedLetter] =
+    useState<BirthdayLetter | null>(null);
+
   return (
-    <div className="blogs-container">
-      <h2 className="blogs-title">✍️ My Blog Posts</h2>
-      <p className="blogs-intro">A collection of my thoughts and tutorials on software development.</p>
-      <div className="blogs-grid">
-        {blogs.map((blog, index) => (
-          <a href={blog.link} key={index} target="_blank" rel="noopener noreferrer" className="blog-card" style={{ '--delay': `${index * 0.2}s` } as React.CSSProperties}>
-            <div className="blog-icon animated-icon">{blog.icon}</div>
-            <div className="blog-info animated-text">
-              <h3 className="blog-title">{blog.title}</h3>
-              <p className="blog-description">{blog.description}</p>
-              <span className="blog-platform">{blog.platform}</span>
-            </div>
-          </a>
+    <main className="letters-page">
+      <section className="letters-header">
+        <p className="letters-kicker">Birthday Letters</p>
+
+        <h1>A Few Words Just for You</h1>
+
+        <p className="letters-intro">
+          Some things deserve more than a card. These letters are here whenever
+          you need a reminder of how loved you are.
+        </p>
+      </section>
+
+      <section className="letters-grid">
+        {letters.map((letter, index) => (
+          <article
+            key={letter.id}
+            className="letter-card"
+            style={
+              {
+                '--delay': `${index * 0.12}s`,
+              } as React.CSSProperties
+            }
+          >
+            <p className="letter-date">{letter.date}</p>
+
+            <h2>{letter.title}</h2>
+
+            <p className="letter-preview">
+              {letter.preview}
+            </p>
+
+            <button
+              type="button"
+              className="letter-button"
+              onClick={() => setSelectedLetter(letter)}
+            >
+              Read Letter
+            </button>
+          </article>
         ))}
-      </div>
-    </div>
+      </section>
+
+      {selectedLetter && (
+        <div
+          className="letter-modal-backdrop"
+          role="presentation"
+          onClick={() => setSelectedLetter(null)}
+        >
+          <section
+            className="letter-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="selected-letter-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="letter-close-button"
+              aria-label="Close letter"
+              onClick={() => setSelectedLetter(null)}
+            >
+              ×
+            </button>
+
+            <p className="letter-modal-date">
+              {selectedLetter.date}
+            </p>
+
+            <h2 id="selected-letter-title">
+              {selectedLetter.title}
+            </h2>
+
+            <div className="letter-body">
+              {selectedLetter.body.map((paragraph, index) => (
+                <p key={`${selectedLetter.id}-${index}`}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <p className="letter-signature">
+              {selectedLetter.signature}
+            </p>
+          </section>
+        </div>
+      )}
+    </main>
   );
 };
 

@@ -1,68 +1,58 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import './ContactMe.css';
-import profilePic from '../images/sumanth.jpeg';
-import { FaEnvelope, FaPhoneAlt, FaCoffee, FaLinkedin } from 'react-icons/fa';
-import { ContactMe as IContactMe } from '../types';
-import { getContactMe } from '../queries/getContactMe';
 
 const ContactMe: React.FC = () => {
-
-  const [userData, setUserData] = useState<IContactMe>()
-
-  useEffect(() => {
-    async function fetchUserData() {
-      const data = await getContactMe();
-      setUserData(data);
-    }
-
-    fetchUserData();
-  }, []);
-
-  if (!userData) return <div>Loading...</div>;
+  const [revealed, setRevealed] = useState(false);
 
   return (
-    <div className="contact-container">
-      <div className="linkedin-badge-custom">
-        <img src={profilePic} alt="Sumanth Samala" className="badge-avatar" />
-        <div className="badge-content">
-          <h3 className="badge-name">{userData?.name}</h3>
-          <p className="badge-title">{userData.title}</p>
-          <p className="badge-description">
-            {userData.summary}
-          </p>
-          <p className="badge-company">{userData.companyUniversity}</p>
-          <a
-            href={userData.linkedinLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="badge-link"
+    <main className="surprise-page">
+      <section className="surprise-card">
+        <p className="surprise-kicker">
+          One Last Thing
+        </p>
+
+        <h1>
+          I Saved Something Special for the End
+        </h1>
+
+        <p className="surprise-intro">
+          This whole website is only a small way of showing you how much you
+          mean to me.
+        </p>
+
+        {!revealed ? (
+          <button
+            type="button"
+            className="surprise-button"
+            onClick={() => setRevealed(true)}
           >
-            <FaLinkedin className="linkedin-icon" /> View Profile
-          </a>
-        </div>
-      </div>
-      <div className="contact-header">
-        <p>I'm always up for a chat or a coffee! Feel free to reach out.</p>
-      </div>
-      <div className="contact-details">
-        <div className="contact-item">
-          <FaEnvelope className="contact-icon" />
-          <a href={`mailto:${userData.email}`} className="contact-link">
-            {userData.email}
-          </a>
-        </div>
-        <div className="contact-item">
-          <FaPhoneAlt className="contact-icon" />
-          <a href={`tel:${userData.phoneNumber}`} className="contact-link">
-            {userData.phoneNumber}
-          </a>
-        </div>
-        <div className="contact-fun">
-          <p>Or catch up over a coffee ☕</p>
-          <FaCoffee className="coffee-icon" />
-        </div>
-      </div>
-    </div>
+            Open Your Surprise
+          </button>
+        ) : (
+          <div className="surprise-reveal">
+            <div className="surprise-heart" aria-hidden="true">
+              ❤️
+            </div>
+
+            <h2>Happy Birthday!</h2>
+
+            <p>
+              I hope this year brings you happiness, confidence, adventure,
+              and everything you have been wishing for.
+            </p>
+
+            <p>
+              Thank you for every memory we have already made and every one
+              still waiting for us.
+            </p>
+
+            <p className="surprise-signature">
+              I love you.
+            </p>
+          </div>
+        )}
+      </section>
+    </main>
   );
 };
 
