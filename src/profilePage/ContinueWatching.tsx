@@ -1,38 +1,100 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './ContinueWatching.css';
-
-type ProfileType = 'recruiter' | 'developer' | 'stalker' | 'adventure';
+import { ProfileType } from './profileTypes';
 
 interface ContinueWatchingProps {
   profile: ProfileType;
 }
 
-const continueWatchingConfig = {
-  recruiter: [
-    { title: "Music", imgSrc: "https://picsum.photos/id/1025/300/200", link: "/music" },
-    { title: "Reading", imgSrc: "https://picsum.photos/id/1026/300/200", link: "/reading" },
-    { title: "Blogs", imgSrc: "https://picsum.photos/id/1027/300/200", link: "/blogs" },
-    { title: "Contact Me", imgSrc: "https://picsum.photos/id/1029/300/200", link: "/contact-me" }
+interface ContinueWatchingItem {
+  title: string;
+  imgSrc: string;
+  link: string;
+}
+
+const continueWatchingConfig: Record<ProfileType, ContinueWatchingItem[]> = {
+  'our-story': [
+    {
+      title: 'Our Soundtrack',
+      imgSrc: 'https://picsum.photos/id/1025/300/200',
+      link: '/music',
+    },
+    {
+      title: 'Letters & Stories',
+      imgSrc: 'https://picsum.photos/id/1027/300/200',
+      link: '/blogs',
+    },
+    {
+      title: 'Important Milestones',
+      imgSrc: 'https://picsum.photos/id/1028/300/200',
+      link: '/certifications',
+    },
+    {
+      title: 'Final Surprise',
+      imgSrc: 'https://picsum.photos/id/1029/300/200',
+      link: '/contact-me',
+    },
   ],
-  developer: [
-    { title: "Music", imgSrc: "https://picsum.photos/id/1025/300/200", link: "/music" },
-    { title: "Reading", imgSrc: "https://picsum.photos/id/1026/300/200", link: "/reading" },
-    { title: "Blogs", imgSrc: "https://picsum.photos/id/1027/300/200", link: "/blogs" },
-    { title: "Certifications", imgSrc: "https://picsum.photos/id/1028/300/200", link: "/certifications" },
-    { title: "Contact Me", imgSrc: "https://picsum.photos/id/1029/300/200", link: "/contact-me" }
+
+  'our-memories': [
+    {
+      title: 'Our Soundtrack',
+      imgSrc: 'https://picsum.photos/id/1025/300/200',
+      link: '/music',
+    },
+    {
+      title: 'Letters & Stories',
+      imgSrc: 'https://picsum.photos/id/1027/300/200',
+      link: '/blogs',
+    },
+    {
+      title: 'Important Milestones',
+      imgSrc: 'https://picsum.photos/id/1028/300/200',
+      link: '/certifications',
+    },
+    {
+      title: 'Final Surprise',
+      imgSrc: 'https://picsum.photos/id/1029/300/200',
+      link: '/contact-me',
+    },
   ],
-  stalker: [
-    { title: "Reading", imgSrc: "https://picsum.photos/id/1026/300/200", link: "/reading" },
-    { title: "Blogs", imgSrc: "https://picsum.photos/id/1027/300/200", link: "/blogs" },
-    { title: "Contact Me", imgSrc: "https://picsum.photos/id/1029/300/200", link: "/contact-me" }
+
+  'why-i-love-you': [
+    {
+      title: 'Letters & Stories',
+      imgSrc: 'https://picsum.photos/id/1027/300/200',
+      link: '/blogs',
+    },
+    {
+      title: 'Final Surprise',
+      imgSrc: 'https://picsum.photos/id/1029/300/200',
+      link: '/contact-me',
+    },
   ],
-  adventure: [
-    { title: "Music", imgSrc: "https://picsum.photos/id/1025/300/200", link: "/music" },
-    { title: "Reading", imgSrc: "https://picsum.photos/id/1026/300/200", link: "/reading" },
-    { title: "Certifications", imgSrc: "https://picsum.photos/id/1028/300/200", link: "/certifications" },
-    { title: "Contact Me", imgSrc: "https://picsum.photos/id/1029/300/200", link: "/contact-me" }
-  ]
+
+  'birthday-special': [
+    {
+      title: 'Our Soundtrack',
+      imgSrc: 'https://picsum.photos/id/1025/300/200',
+      link: '/music',
+    },
+    {
+      title: 'Letters & Stories',
+      imgSrc: 'https://picsum.photos/id/1027/300/200',
+      link: '/blogs',
+    },
+    {
+      title: 'Important Milestones',
+      imgSrc: 'https://picsum.photos/id/1028/300/200',
+      link: '/certifications',
+    },
+    {
+      title: 'Final Surprise',
+      imgSrc: 'https://picsum.photos/id/1029/300/200',
+      link: '/contact-me',
+    },
+  ],
 };
 
 const ContinueWatching: React.FC<ContinueWatchingProps> = ({ profile }) => {
@@ -40,11 +102,17 @@ const ContinueWatching: React.FC<ContinueWatchingProps> = ({ profile }) => {
 
   return (
     <div className="continue-watching-row">
-      <h2 className="row-title">Continue Watching for {profile}</h2>
+      <h2 className="row-title">Continue Watching</h2>
+
       <div className="card-row">
         {continueWatching.map((pick, index) => (
           <Link to={pick.link} key={index} className="pick-card">
-            <img src={pick.imgSrc} alt={pick.title} className="pick-image" />
+            <img
+              src={pick.imgSrc}
+              alt={pick.title}
+              className="pick-image"
+            />
+
             <div className="overlay">
               <div className="pick-label">{pick.title}</div>
             </div>
